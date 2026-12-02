@@ -108,6 +108,7 @@ def create_app(settings: Settings, project: Project, store: Store | None = None,
         except Exception:
             log.exception("Error procesando /chat")
             raise HTTPException(503, "El asistente no está disponible en este momento. Intenta de nuevo.")
+        return reply.to_dict()
 
     @app.get("/history")
     async def history(p: Principal | None = Depends(optional_principal)):
