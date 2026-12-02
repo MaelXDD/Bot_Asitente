@@ -104,8 +104,8 @@ def register(reg: ToolRegistry, api, specs) -> None:
                            "cantidad": d.get("cantidad"), "precio_unitario": cat.soles(d.get("precioUnitario"))}
                           for d in v.get("detalles") or []],
             } for v in pedidos],
-            "nota": "La tienda no registra el seguimiento del envío; para eso, soporte@mastertech.pe." if pedidos else
-                    "El cliente aún no tiene compras.",
+            "nota": "Para ver el seguimiento de un pedido, usa seguimiento_de_mi_pedido." if pedidos else
+            "El cliente aún no tiene compras.",
         }
 
     @reg.tool("Recomienda productos con stock según lo que el cliente ya compró y sus preferencias guardadas "

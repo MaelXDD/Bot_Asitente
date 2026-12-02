@@ -243,5 +243,6 @@ def test_mastertech_solo_expone_el_catalogo_a_visitantes():
     from projects.mastertech.project import MastertechProject
     reg = MastertechProject(api=object(), specs=object()).registry
     nombres = {t.name for t in reg.for_guest()}
-    assert nombres == {"buscar_productos", "detalle_producto", "comparar_productos", "listar_categorias"}
+    assert nombres == {"buscar_productos", "detalle_producto", "comparar_productos", "listar_categorias",
+                       "consultar_envio", "puntos_de_recojo"}
     assert not ({"mis_compras", "recomendaciones_para_mi", "recordar_dato", "olvidar_dato"} & nombres)
