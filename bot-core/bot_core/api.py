@@ -103,7 +103,11 @@ def create_app(settings: Settings, project: Project, store: Store | None = None,
             raise HTTPException(429, "Demasiados mensajes. Espera un momento.")
         except ValueError as e:
             raise HTTPException(400, str(e))
-        return reply.to_dict()
+        except HTTPException:
+            raise
+        except Exception:
+            log.exception("Error procesando /chat")
+            raise HTTPException(503, "El asistente no está disponible en este momento. Intenta de nuevo.")
 
     @app.get("/history")
     async def history(p: Principal | None = Depends(optional_principal)):
