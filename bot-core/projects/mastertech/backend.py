@@ -89,3 +89,10 @@ class MastertechBackend:
 
     async def pedidos(self, token: str) -> list[dict]:
         return await self._cached(("pedidos", token), self.user_ttl, "/api/v1/me/pedidos", token) or []
+
+    async def reembolsos(self, token: str) -> list[dict]:
+            return await self._cached(("reembolsos", token), self.user_ttl, "/api/v1/me/reembolsos", token) or []
+
+    async def seguimiento(self, token: str, venta_id: int) -> list[dict]:
+        return await self._cached(("seguimiento", token, venta_id), self.user_ttl,
+                                  f"/api/v1/me/pedidos/{venta_id}/seguimiento", token) or []

@@ -13,6 +13,8 @@ from . import catalog as cat
 from .backend import MastertechBackend
 from .specs import SpecsReader
 from .tools import register
+from .envios import EnviosReader
+from .tools_envios import register_envios
 
 log = logging.getLogger("projects.mastertech")
 
@@ -38,12 +40,15 @@ class MastertechProject(Project):
         self.api = api
         self.specs = specs or SpecsReader()
         register(self.registry, api, self.specs)
+        self.envios = EnviosReader()
+        register_envios(self.registry, api, self.envios)
 
     def system_prompt(self) -> str:
         return Path(__file__).with_name("prompt.md").read_text(encoding="utf-8")
 
     async def on_startup(self, pool) -> None:
         self.specs.pool = pool
+        self.envios.pool = pool
 
     async def load_context(self, principal: Principal) -> str:
         """Quién es el cliente y qué ha comprado, leído en vivo de Spring (nada se duplica en la BD del bot)."""
